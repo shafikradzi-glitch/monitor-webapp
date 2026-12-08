@@ -24,8 +24,8 @@ The app opens in night mode; the sun/moon button in the top bar switches to ligh
 
 * **Built-in copy** — `data/snapshot.json`, taken from the sheet on 8 Dec 2026 (W1–W8 sales, nights to W9, forecasts).
   Customer names are left out because the site is served on a public URL.
-* **Live** — turn on *Read the Google Sheet live* in Settings. The app reads each tab through Google's public CSV
-  endpoint, so the sheet must be shared as **Anyone with the link: Viewer**. The last read is kept on the phone for offline use.
+* **Live (default)** — the app reads each tab through Google's public CSV
+  endpoint on every open (and again after 10 minutes away), so the sheet must stay shared as **Anyone with the link: Viewer**. The last read is kept on the phone for offline use; if the sheet can't be read, the app falls back to that copy, then to the built-in one. Live reading can be turned off in Settings.
 * **Sales logged on the phone** are stored in the browser (localStorage) and counted in every figure until the same
   line (date, item, amount) appears in the sheet. Use *Copy rows for the sheet* and paste into the Sales Log tab.
 

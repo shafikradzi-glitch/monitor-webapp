@@ -1,7 +1,7 @@
 /* CBS Monitor service worker: the app shell is cached for offline use; the data copy is
    refreshed from the network when possible. Google Sheet reads are never cached here
    (the app keeps its own last copy). Bump VERSION when any shell file changes. */
-const VERSION = 'cbs-v1.1.0';
+const VERSION = 'cbs-v1.2.0';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'vendor/d3.min.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'data/snapshot.json'];
 

@@ -3,7 +3,7 @@
    works offline, and keeps sales logged on the phone until they reach the sheet. */
 'use strict';
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const DEFAULT_SHEET = '1Qi69NeTojzE3uipX8_LeBOupevn2cUJC-oEouON7dU0';
 const TABS = {sales: 'Sales Log', nights: 'Nights', forecast: 'Forecast', customers: 'Customers'};
 const RANGES = {sales: 'A1:O3000', nights: 'A1:O500', forecast: 'A1:I500', customers: 'A1:H200'};
@@ -15,7 +15,7 @@ const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); re
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ } };
 
 const S = {
-  settings: load(LS.settings, {live: false, sheet: DEFAULT_SHEET}),
+  settings: load(LS.settings, {live: true, sheet: DEFAULT_SHEET}),
   params: Object.assign({mon: '', wk: 'latest', ch: '', fam: '', pay: '', sim_n: 2, sim_h: 5.5, sim_rain: 40, sim_pay: false}, load(LS.params, {})),
   target: load(LS.target, null),
   entries: load(LS.entries, []),
