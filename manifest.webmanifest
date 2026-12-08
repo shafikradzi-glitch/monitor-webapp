@@ -1,23 +1,17 @@
 {
-  "name": "CBS Monitor",
-  "short_name": "CBS Monitor",
-  "description": "Revenue, performance and forecasts for the BeadyPop car boot sale stall.",
-  "id": "./",
-  "start_url": "./#home",
+  "name": "PML SA Deliverables Tracker",
+  "short_name": "SA Tracker",
+  "description": "Track Systems Assurance deliverables for the PML packages (CMC1, STC).",
+  "start_url": "./",
   "scope": "./",
+  "id": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f1115",
-  "theme_color": "#0f1115",
-  "categories": ["business", "finance", "productivity"],
+  "background_color": "#10223a",
+  "theme_color": "#10223a",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
-    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}
-  ],
-  "shortcuts": [
-    {"name": "Log a sale", "short_name": "Log sale", "url": "./#sales", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Weekend forecaster", "short_name": "Forecast", "url": "./#lab", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
