@@ -6,7 +6,7 @@ for each tab, so the live sheet and this snapshot go through one loader.
 Customer names are left out on purpose: the site is served on a public URL, so the
 Customers tab and the Customer column are only shown when the app reads the live sheet.
 
-Run:  python3 -I scripts/build_snapshot.py   (from the cbs folder)
+Run:  python3 -I scripts/build_snapshot.py   (from the repository root)
 """
 import json
 import os

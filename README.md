@@ -1,46 +1,70 @@
 # monitor-webapp
 Monitoring and tracking web base and applications
 
-## Apps
+## CBS Monitor
 
-| App | Link | Folder |
-| --- | --- | --- |
-| SA Deliverables Tracker (PML) | https://shafikradzi-glitch.github.io/monitor-webapp/ | repository root |
-| CBS Monitor (BeadyPop CBS revenue, performance and forecasts) | https://shafikradzi-glitch.github.io/monitor-webapp/cbs/ | [`cbs/`](cbs/README.md) |
+An installable web app (PWA) for the BeadyPop car boot sale stall: revenue, performance and forecasts from the
+**CBS Command Centre** Google Sheet, built from the "CBS Business Dashboard" artifact and laid out for a phone.
 
-## SA Deliverables Tracker (PML)
+## What's in it
 
-An installable, offline-capable web app (PWA) that tracks the Systems Assurance deliverables for the PML packages (CMC1 and STC). It is seeded with the 266 deliverables from *PML SA Deliverables Register v1 (CMC1 + STC)*.
+| Tab | What it shows |
+| --- | --- |
+| **Home** | Headline for the selected weekend, six key figures with change on the weekend before and a sparkline, revenue by weekend (stacked by channel, forecast range, weekly target), forecast against actual by night, next weekend's forecast |
+| **Insights** | Hour-by-hour heat map, rain effect, product mix, payment mix, sale sizes, best-selling items, repeat customers |
+| **Forecast** | Monte Carlo weekend forecaster (nights, hours, rain chance, payday), trend in takings per hour with a 95% band, rain t-test, Friday/Saturday/Sunday comparison, forecast calibration |
+| **Sales** | Log a sale (works offline), sales waiting for the sheet with a one-tap copy in Sales Log column order, night-by-night scorecard, searchable sales log |
+| **Settings** | Data source, live sheet reading, install steps, definitions |
 
-**Open it:** https://shafikradzi-glitch.github.io/monitor-webapp/
+Filters (month, weekend, channel, product family, payment) sit behind the filter button in the top bar.
 
-### What it does
-- Lists every deliverable with its package, source document, clause, type and the 7 design stages it is due at (filled stop = first submission, ring = update).
-- Search, and filter by package, status, source document, stage, type, responsible party, overdue, or items you have updated.
-- Tap a deliverable to set status, planned / actual / accepted dates, revision, document ref, action owner and notes. Undo is offered after each save.
-- Summary tab: progress by source document, design stage, type and responsible party.
-- Menu: export to Excel or CSV, back up your updates to a file, restore from a backup.
-- Works offline after the first visit.
+The app opens in night mode; the sun/moon button in the top bar switches to light mode and the choice is remembered on the phone.
 
-Updates are stored in the browser on each device (localStorage). They are not shared between people or devices; use **Back up** / **Restore** or the Excel export to share.
+## Data
 
-### Install on a phone
-- **Android (Chrome):** open the link, tap **Install** (top right) or ⋮ → **Add to Home screen**.
-- **iPhone (Safari):** open the link, tap **Share** → **Add to Home Screen**.
+* **Built-in copy** — `data/snapshot.json`, taken from the sheet on 8 Dec 2026 (W1–W8 sales, nights to W9, forecasts).
+  Customer names are left out because the site is served on a public URL.
+* **Live (default)** — the app reads each tab through Google's public CSV
+  endpoint on every open (and again after 10 minutes away), so the sheet must stay shared as **Anyone with the link: Viewer**. The last read is kept on the phone for offline use; if the sheet can't be read, the app falls back to that copy, then to the built-in one. Live reading can be turned off in Settings.
+* **Sales logged on the phone** are stored in the browser (localStorage) and counted in every figure until the same
+  line (date, item, amount) appears in the sheet. Use *Copy rows for the sheet* and paste into the Sales Log tab.
 
-### Download / run it yourself
-Download the repo (**Code → Download ZIP**) and serve the folder from any static host (GitHub Pages, Netlify drag-and-drop, IIS, `python -m http.server`). It must be served over HTTPS (or localhost) for install and offline mode to work. Opening `index.html` straight from disk will not load the data.
+To refresh the built-in copy, update the rows in `scripts/build_snapshot.py` and run
+`python3 -I scripts/build_snapshot.py` from the repository root, then bump `VERSION` in `sw.js` so installed apps pick it up.
 
-### Updating the register
-1. Run `python tools/build_data.py "PML SA Deliverables Register v1 (CMC1 + STC).xlsx"` (needs `openpyxl`). This rewrites `data.json`.
-2. Bump the cache name in `sw.js` (e.g. `sa-tracker-v2` → `sa-tracker-v3`) so installed apps fetch the new files.
-3. Commit and push. Existing updates on each device are kept, matched by deliverable ID.
+## Run locally
 
-### Files
-| File | Purpose |
-|---|---|
-| `index.html`, `app.js` | The app |
-| `data.json` | Register rows (generated) |
-| `manifest.webmanifest`, `sw.js`, `icons/` | Install and offline support |
-| `tools/build_data.py` | Regenerates `data.json` from the register workbook |
-| `_headers`, `netlify.toml` | Optional, for hosting on Netlify |
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+No build step: plain HTML, CSS and JavaScript, with d3 v7 vendored in `vendor/` so the app works offline.
+
+## Hosting
+
+GitHub Pages serves this repository at https://shafikradzi-glitch.github.io/monitor-webapp/ (Settings → Pages →
+Deploy from a branch → `main`, `/ (root)`). `netlify.toml` is there too if you'd rather use Netlify.
+
+## Install on a phone
+
+The app must be served over HTTPS (GitHub Pages, Netlify or any static host).
+
+Link: https://shafikradzi-glitch.github.io/monitor-webapp/
+
+* **Android (Chrome):** open the link, tap the *Install* banner or ⋮ → *Install app*.
+* **iPhone (Safari):** open the link, tap Share → *Add to Home Screen*.
+
+## Files
+
+```
+index.html             app shell and all five tabs
+styles.css             mobile-first styles, light and dark
+app.js                 data loading, calculations, charts
+sw.js                  service worker (offline cache)
+manifest.webmanifest   install metadata, icons, shortcuts
+icons/                 app icons (any + maskable + Apple touch)
+data/snapshot.json     built-in copy of the sheet
+scripts/build_snapshot.py  builds the snapshot
+vendor/d3.min.js       d3 v7.9.2
+netlify.toml           headers for Netlify hosting
+```
